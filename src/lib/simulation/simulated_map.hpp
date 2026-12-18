@@ -954,6 +954,11 @@ private:
         return barycentre;
     }
 
+    template <typename O>
+    friend O& operator<<(O& os, map_navigator const& m) {
+        return os << "map_navigator(" << m.m_bitmap.size() << "x" << (m.m_bitmap.size() ? m.m_bitmap[0].size() : 0) << ")";
+    }
+
     int m_rooms_count = 0;
 
     std::vector<std::vector<real_t>> m_floyd_matrix;
@@ -993,7 +998,6 @@ private:
     int m_room_iteration_count;
 
     bool empty = false;
-
 
 };
 
