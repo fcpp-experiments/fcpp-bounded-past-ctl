@@ -1242,16 +1242,18 @@ struct displayer {
                         for (size_t i = 0; i < n_end-n_beg; ++i) n_beg[i].second.draw(m_links);
                     }
                     if (m_viewport_changed) {
-                        // round viewport to a nice number
-                        double approx = 1;
-                        while ((m_viewport_max.x - m_viewport_min.x) * (m_viewport_max.y - m_viewport_min.y) > 2000 * approx * approx)
-                            approx *= 10;
-                        while ((m_viewport_max.x - m_viewport_min.x) * (m_viewport_max.y - m_viewport_min.y) <= 20 * approx * approx)
-                            approx /= 10;
-                        m_viewport_min.x = std::floor(m_viewport_min.x / approx) * approx;
-                        m_viewport_max.x = std::ceil(m_viewport_max.x / approx) * approx;
-                        m_viewport_min.y = std::floor(m_viewport_min.y / approx) * approx;
-                        m_viewport_max.y = std::ceil(m_viewport_max.y / approx) * approx;
+                        if (not m_viewport_fixed) {
+                            // round viewport to a nice number
+                            double approx = 1;
+                            while ((m_viewport_max.x - m_viewport_min.x) * (m_viewport_max.y - m_viewport_min.y) > 2000 * approx * approx)
+                                approx *= 10;
+                            while ((m_viewport_max.x - m_viewport_min.x) * (m_viewport_max.y - m_viewport_min.y) <= 20 * approx * approx)
+                                approx /= 10;
+                            m_viewport_min.x = std::floor(m_viewport_min.x / approx) * approx;
+                            m_viewport_max.x = std::ceil(m_viewport_max.x / approx) * approx;
+                            m_viewport_min.y = std::floor(m_viewport_min.y / approx) * approx;
+                            m_viewport_max.y = std::ceil(m_viewport_max.y / approx) * approx;
+                        }
                         // set camera position, rotation, sensitivity
                         glm::vec3 viewport_size = m_viewport_max - m_viewport_min;
                         glm::vec3 camera_pos = (m_viewport_min + m_viewport_max) / 2.0f;
